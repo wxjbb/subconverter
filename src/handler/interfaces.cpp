@@ -428,6 +428,8 @@ std::string subconverter(RESPONSE_CALLBACK_ARGS)
     ext.clash_new_field_name = argClashNewField.get(global.clashUseNewField);
     ext.support_x25519mlkem768 = tribool(getUrlArg(argument, "support_x25519mlkem768")).get(false);
     ext.client_fingerprint = trim(getUrlArg(argument, "client_fingerprint"));
+    if (ext.support_x25519mlkem768 && ext.client_fingerprint.empty())
+        ext.client_fingerprint = "chrome";
     ext.clash_script = argGenClashScript.get();
     ext.clash_classical_ruleset = argGenClassicalRuleProvider.get();
     if(!argExpandRulesets)
