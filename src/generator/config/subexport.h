@@ -29,6 +29,7 @@ struct extra_settings
     bool filter_deprecated = false;
     bool clash_new_field_name = false;
     bool support_x25519mlkem768 = false;
+    std::string client_fingerprint;
     bool clash_script = false;
     std::string surge_ssr_path;
     std::string managed_config_prefix;
