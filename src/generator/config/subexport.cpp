@@ -704,6 +704,8 @@ void proxyToClash(std::vector<Proxy> &nodes, YAML::Node &yamlnode, const ProxyGr
                     singleproxy["reality-opts"]["public-key"] = x.PublicKey;
                 if (!x.ShortID.empty())
                     singleproxy["reality-opts"]["short-id"] = x.ShortID;
+                if (ext.support_x25519mlkem768)
+                    singleproxy["reality-opts"]["support-x25519mlkem768"] = true;
                 if (!x.ClientFingerprint.empty()) {
                     singleproxy["client-fingerprint"] = x.ClientFingerprint;
                 } else if (!x.Fingerprint.empty()) {
